@@ -2,21 +2,21 @@
 
 [English below](#english)
 
-Sitio de producto para **Kuarahy**, un termo de acero para tereré hecho en Paraguay que mantiene el hielo 24 horas. *Kuarahy* significa "sol" en guaraní.
+Web de **Kuarahy**, un termo de acero para tereré que mantiene el hielo 24 horas. *Kuarahy* quiere decir "sol" en guaraní.
 
-> Producto, marca, precios y reseñas **ficticios**. Proyecto de portafolio de diseño, 3D y desarrollo frontend.
+> El producto, la marca, los precios y las reseñas son **inventados**. Es un proyecto de mi portafolio.
 
 ![Portada: el termo renderizado en Blender sobre un sol plano, con el titular "El termo que le gana al sol"](docs/capturas/portada.webp)
 
 ## Un solo modelo para todo
 
-El termo se modela **una sola vez, con código**, en Blender. Ese mismo modelo es:
+Modelé el termo una sola vez, con código, en Blender. Con ese mismo modelo hice:
 
-1. **las fotos de producto** (Cycles),
-2. **el 3D interactivo** de la web (GLB en React Three Fiber) y la **realidad aumentada** (`<model-viewer>`),
-3. **el comercial** (Remotion + `@remotion/three`).
+1. las fotos de producto (Cycles),
+2. el 3D de la web (GLB en React Three Fiber) y la realidad aumentada (`<model-viewer>`),
+3. el comercial (Remotion + `@remotion/three`).
 
-Así el producto es idéntico en cada pieza, como en una marca real.
+Por eso el termo se ve igual en las fotos, en la web y en el video.
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 
 ### 1. Blender: el termo por código (`blender/`)
 
-No hay nada modelado a mano: `termo.py` arma cada pieza con `bpy` y `bmesh`. La versión 3 es un rediseño pensado como diseñador industrial (la anterior se leía como un jarro de cerveza):
+No modelé nada a mano: `termo.py` arma cada pieza con `bpy` y `bmesh`. La versión 3 la rehice de cero, porque la anterior parecía un jarro de cerveza:
 - **Proporción de termo:** 9,4 cm de diámetro y 30 cm de alto en 1 L (38 cm en 1,5 L), base de acero un 5 % más ancha para que no se vuelque lleno y hombro suave hasta el cuello.
 - **Manija para toda la mano:** agarre vertical de 11 cm con funda de goma estriada y cuatro huecos para los dedos, 2,9 cm de luz, tomada con dos aros (cuello y cuerpo). Arriba, una **argolla de acero** para colgarlo de la mochila o del alambrado de la cancha.
 - **Tres tapas que enroscan en el mismo cuello:**
@@ -45,8 +45,8 @@ No hay nada modelado a mano: `termo.py` arma cada pieza con `bpy` y `bmesh`. La 
   - **Versión mate:** tapa vaso con la bombilla guardada, que asoma por un pasante de silicona.
 - **Boca ancha de 6,5 cm con rosca** (se ve con la tapa sacada): por ahí entra el hielo.
 - **Bombilla** con pico aplastado y curvado, virola labrada y filtro de resorte; **guampa de palo santo** torneada, con veta, surcos y virolas de acero arriba y abajo.
-- **Cantos con radio real** en todos los perfiles (`filetear()`, de 0,3 a 4 mm): no quedan aristas perfectas de CG. Junta de goma entre tapa y collar.
-- **Sol y KUARAHY grabados de verdad:** en las fotos, un booleano cava la figura 0,3 mm en la pintura y se ven las paredes del corte; en la web va una versión liviana. El texto sale de la tipografía de la marca (Bricolage Grotesque Extra Bold, OFL) y se **envuelve analíticamente sobre el cilindro**.
+- **Cantos con radio real** en todos los perfiles (`filetear()`, de 0,3 a 4 mm), para que no queden bordes filosos que se noten falsos. Junta de goma entre tapa y collar.
+- **Sol y KUARAHY grabados de verdad:** en las fotos, un booleano cava la figura 0,3 mm en la pintura y se ven las paredes del corte; en la web va una versión liviana. El texto sale de la tipografía de la marca (Bricolage Grotesque Extra Bold, OFL) y se envuelve sobre el cilindro con una fórmula, sin deformarse.
 - **Materiales PBR**: pintura en polvo con cáscara de naranja y manchas de uso en la rugosidad; acero cepillado en anillos con anisotropía radial; goma con textura de molde. Los colores son un parámetro (los mismos cinco hex de la web).
 - Una **banda con UV** debajo del logo, que la web usa para pintar el nombre del cliente.
 
@@ -62,7 +62,7 @@ No hay nada modelado a mano: `termo.py` arma cada pieza con `bpy` y `bmesh`. La 
 | ![Hero: termo Lapacho con gotas y guampa](public/img/renders/hero-lapacho-1200.webp) | ![Macro del grabado](public/img/renders/macro-grabado-1200.webp) |
 | ![Mesa al aire libre](public/img/renders/ambiente-monte-1200.webp) | ![Macro del pico cebador](public/img/renders/macro-pico-1200.webp) |
 
-Tiempos en esta notebook (i7-1355U, **solo CPU**: la GPU integrada no sirve para Cycles):
+Tiempos en mi notebook (i7-1355U, solo CPU, porque la GPU integrada no sirve para Cycles):
 - 3 a 4,5 minutos por foto final (128 muestras + OpenImageDenoise).
 - Las 9 fotos: unos 35 minutos; las 29 referencias (64 muestras): cerca de una hora.
 - Los bocetos (mitad de resolución, 24 muestras) tardan 10 a 15 segundos.
@@ -80,7 +80,7 @@ Tiempos en esta notebook (i7-1355U, **solo CPU**: la GPU integrada no sirve para
   - Three.js no entra en la carga inicial: la página arranca con 78 KB de JS comprimido.
 - **Ver en tu mesa**, con `<model-viewer>` (se carga al tocar el botón):
   - **Android:** WebXR, con el color y el nombre elegidos; si no hay WebXR, Scene Viewer.
-  - **iPhone:** AR Quick Look, con un USDZ que `<model-viewer>` arma en el momento desde la escena ya pintada: lleva el color y el nombre elegidos (tarda unos 80 ms, dentro del toque).
+  - **iPhone:** AR Quick Look, con un USDZ que `<model-viewer>` arma en el momento desde la escena ya pintada: lleva el color y el nombre elegidos (tarda unos 80 ms).
   - **Computadora:** un QR con el mismo diseño para seguir en el celular.
   - El termo aparece a tamaño real (`ar-scale="fixed"`).
   - **Ojo con React 19:** a un elemento personalizado le asigna como *propiedad* todo lo que el elemento define como propiedad. `ar=""` quedaba como `mv.ar = ""` (falso) y ningún celular ofrecía la AR; va como `ar={true}`. Además, `canActivateAR` se lee después de `updateComplete` (y, si hace falta, de la carga del modelo), porque `<model-viewer>` elige el modo de AR en forma asíncrona.
@@ -102,7 +102,7 @@ Guion:
 5. Un nombre que se graba letra por letra.
 6. Cierre: "Kuarahy. El termo que le gana al sol."
 
-Sin música: el diseño sonoro (calor, ráfaga, hielo, tics y golpe final) está **sintetizado con FFmpeg** a partir de ruido y tonos, así no hay licencias de por medio.
+No tiene música. Los sonidos (calor, ráfaga, hielo, tics y golpe final) los generé con FFmpeg a partir de ruido y tonos, así no dependo de ninguna licencia.
 
 [![Comercial de Kuarahy (16:9)](docs/capturas/spot.gif)](public/video/kuarahy-spot-16x9.mp4)
 
@@ -144,15 +144,47 @@ Diseño, 3D y desarrollo: [William Zarza](https://github.com/williamzarza2003).
 
 ## English
 
-**Kuarahy** ("sun" in Guaraní) is a product site for a fictional stainless-steel tereré flask made in Paraguay that keeps ice for 24 hours.
+**Kuarahy** means "sun" in Guaraní. It is a website for a tereré flask made of steel that keeps ice for 24 hours. The product, the brand, the prices and the reviews are not real. This is a portfolio project.
 
-**One model for everything.** The flask is modeled **once, in code**, with Blender's Python API (`bpy` + `bmesh`): version 3 was redesigned with an industrial-design mindset: real flask proportions (30 cm tall, wider steel base, soft shoulder), a full-hand handle with a ribbed rubber grip and a steel carry ring, three lids on the same wide-mouth thread (pour spout with a drip-cutting lip and a hinged flip cap, a travel-cup lid, and a "mate" lid that stores the bombilla), filleted edges everywhere, and a logo boolean-cut 0.3 mm into the powder coat. PBR materials: orange-peel powder coat, ring-brushed anisotropic steel and molded rubber. That same model produces:
+### One 3D model for everything
 
-1. **Product photos** rendered with Cycles (transparent studio shots in five colors, a hero shot with condensation and hard noon light, two macros and an outdoor scene with a CC0 HDRI).
-2. **A 3D customizer** in React Three Fiber: color, a **live engraved name** drawn onto a UV-mapped band through a `CanvasTexture`, lid and size with a live price. The design is stored in the URL so it can be shared. The GLB is meshopt-compressed from 2.1 MB to 582 KB and lazy-loaded; until it loads, and on low-end devices, the matching Blender render is shown.
-3. **"See it on your table"** AR with `<model-viewer>` (WebXR or Scene Viewer on Android, Quick Look on iOS with a USDZ generated on the fly that carries the chosen color and engraved name, a QR code on desktop), at real size. Playwright end-to-end tests emulate an iPhone 14 (WebKit), a Pixel 7 and a desktop, open the generated USDZ and check the paint color and the name texture. Gotcha worth knowing: React 19 assigns custom-element attributes as *properties* when the element defines them, so `ar=""` became `mv.ar = ""` (falsy) and no phone was offered AR; it must be `ar={true}`.
-4. **A 28-second ad** in 16:9 and 9:16 built with Remotion and `@remotion/three` from the same GLB, with sound design synthesized in FFmpeg (no licensed music).
+I made the flask in Blender with Python code (`bpy` and `bmesh`), not by hand. I use the same model for three things:
 
-Stack: Blender 5 (Python), Cycles, glTF-Transform + meshoptimizer, sharp (AVIF/WebP), React 19, TypeScript, Vite, React Three Fiber, drei, `<model-viewer>`, Remotion, Vitest, Playwright.
+1. **Product photos**, rendered with Cycles: studio photos in five colors, a photo with water drops, two close-ups and an outdoor photo.
+2. **A 3D customizer** on the website, made with React Three Fiber. You choose the color, the lid and the size, and you can write a name. The name is drawn on the flask in real time with a `CanvasTexture`. The price changes with your choices. Your design is saved in the URL, so you can share it.
+3. **A 28-second video**, made with Remotion and `@remotion/three`, in 16:9 and 9:16. It has no music. I made the sounds with FFmpeg.
 
-Run: `npm install && npm run dev`. The full pipeline (renders, GLB export, compression, video) is described in the Spanish section above. Credits: Poly Haven (CC0 HDRIs), Bricolage Grotesque and Figtree (OFL). Design, 3D and code by William Zarza.
+The flask has three lids that use the same thread, a rubber handle with a steel ring, and the logo cut 0.3 mm into the paint in the photos.
+
+### Augmented reality
+
+The button "Ver en tu mesa" ("see it on your table") shows the flask at real size with `<model-viewer>`:
+
+- Android: WebXR or Scene Viewer.
+- iPhone: Quick Look. `<model-viewer>` makes a USDZ file in the browser, with the color and the name you chose.
+- Computer: a QR code to open the same design on your phone.
+
+I test this with Playwright on an iPhone 14, a Pixel 7 and a desktop (all emulated).
+
+One problem I found: React 19 sets custom element attributes as *properties*. `ar=""` became `mv.ar = ""`, which is false, so no phone showed AR. The fix is `ar={true}`.
+
+### Performance
+
+The 3D model went from 2.1 MB to 582 KB with meshopt. It only loads when you get near that section. Before that, and on slow phones, you see a Blender photo of the same color. The first page load has 78 KB of compressed JavaScript.
+
+### Stack
+
+Blender 5 (Python), Cycles, glTF-Transform, meshoptimizer, sharp (AVIF/WebP), React 19, TypeScript, Vite, React Three Fiber, drei, `<model-viewer>`, Remotion, Vitest, Playwright.
+
+### How to run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm test` runs the unit tests. `npm run e2e` runs the AR tests (the first time, run `npx playwright install chromium webkit`). The steps to make the photos, the 3D files and the video are in the Spanish part above.
+
+### Credits
+
+HDRIs from Poly Haven (CC0). Fonts: Bricolage Grotesque and Figtree (OFL). Design, 3D and code by William Zarza.

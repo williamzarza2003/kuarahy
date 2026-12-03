@@ -9,7 +9,7 @@ const preguntas = [
   { p: '¿Cuánto dura el hielo de verdad?', r: 'Lleno de hielo hasta el cuello, a la sombra y con 40° de máxima, quedan cubitos a las 24 horas. Al sol directo, calculá la mitad. Lo que más ayuda es enfriarlo antes con agua de la heladera.' },
   { p: '¿El grabado se borra?', r: 'No. Es grabado con láser: saca la pintura y deja el acero a la vista, así que no se despega ni se gasta con el lavado. Por eso no se puede cambiar después: revisá bien el nombre antes de pedirlo.' },
   { p: '¿Puedo cambiar de tapa después?', r: 'Sí. Las tres tapas (pico, vaso y mate) enroscan en el mismo cuello, así que podés comprar otra aparte y usar la que te convenga según el día.' },
-  { p: '¿Se puede lavar en el lavavajillas?', r: 'Mejor no: el calor del lavavajillas castiga la pintura y la goma. Con agua tibia, detergente y un cepillo largo alcanza: la boca ancha de 6,5 cm lo deja pasar sin problema.' },
+  { p: '¿Se puede lavar en el lavavajillas?', r: 'Mejor no, porque el calor arruina la pintura y la goma. Lavalo con agua tibia, detergente y un cepillo largo. Por la boca de 6,5 cm entra sin problema.' },
   { p: '¿Hacen envíos?', r: 'Retiro en el microcentro de Ciudad del Este o envío a todo el país por encomienda. El costo se calcula al confirmar la compra.' },
 ]
 
@@ -25,7 +25,7 @@ export default function Confianza() {
     <section className="confianza" aria-labelledby="titulo-resenas">
       <div className="contenedor">
         <div className="confianza__cabecera">
-          <h2 id="titulo-resenas">Lo que dicen en la ronda</h2>
+          <h2 id="titulo-resenas">Reseñas</h2>
           <p className="confianza__demo">Reseñas de ejemplo: Kuarahy es una marca ficticia hecha para un portafolio.</p>
         </div>
         <ul className="resenas">

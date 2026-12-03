@@ -157,7 +157,7 @@ export default function VerEnMesa({ config, abierto, onCerrar }: { config: Confi
           {qr && <img src={qr} width={160} height={160} alt="Código QR con este mismo diseño" />}
           <p>
             Desde la computadora no se puede usar la cámara. <strong>Escaneá el código con el celular</strong>: se abre
-            este mismo diseño y lo ponés en tu mesa a tamaño real.
+            este mismo diseño y ahí lo ves en tu mesa, a tamaño real.
           </p>
         </div>
       )}

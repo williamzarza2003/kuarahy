@@ -7,7 +7,7 @@ export const tamanos = [
 ] as const
 
 export const tapas = [
-  { id: 'pico', nombre: 'Pico cebador', detalle: 'Tapita abatible: cebás con una mano. Se desenrosca entera para cargar hielo', precio: 0 },
+  { id: 'pico', nombre: 'Pico cebador', detalle: 'Cebás con una mano. Se desenrosca entera para cargar hielo', precio: 0 },
   { id: 'clasica', nombre: 'Tapa vaso', detalle: 'La de los termos de viaje: se desenrosca y te sirve de vaso', precio: 0 },
   { id: 'mate', nombre: 'Versión mate', detalle: 'Tapa vaso con la bombilla guardada adentro', precio: 35_000 },
 ] as const

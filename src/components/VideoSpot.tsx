@@ -25,8 +25,8 @@ export default function VideoSpot() {
         <div className="spot__texto">
           <h2 id="titulo-spot">El comercial</h2>
           <p>
-            28 segundos armados con Remotion: el mismo termo 3D de las fotos, animado cuadro por cuadro con código.
-            Sin música, con sonido diseñado a partir de ruido y tonos.
+            Dura 28 segundos y está hecho con Remotion, con el mismo termo 3D de las fotos.
+            No tiene música: los sonidos salen de ruido y tonos.
           </p>
         </div>
         <video

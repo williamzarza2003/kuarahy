@@ -6,9 +6,9 @@ import type { Variante } from '../data/variantes.ts'
 const capitulos = [
   { hora: 7, afuera: 29, adentro: 2, titulo: 'Siete de la mañana', texto: 'Llenás el termo con hielo hasta el cuello y le echás agua. Afuera ya hace calor.' },
   { hora: 11, afuera: 36, adentro: 2, titulo: 'Once', texto: 'La vereda quema. El primer termo de la oficina ya se quedó sin hielo.' },
-  { hora: 15, afuera: 41, adentro: 3, titulo: 'Tres de la tarde', texto: 'La hora en que nadie sale. Adentro del Kuarahy, el hielo sigue entero.' },
+  { hora: 15, afuera: 41, adentro: 3, titulo: 'Tres de la tarde', texto: 'Nadie sale a esta hora. Adentro del Kuarahy, el hielo sigue entero.' },
   { hora: 20, afuera: 33, adentro: 4, titulo: 'Ocho de la noche', texto: 'Ronda de tereré en la vereda. El agua sale igual de fría que a la mañana.' },
-  { hora: 31, afuera: 30, adentro: 6, titulo: 'Al otro día', texto: 'Veinticuatro horas después, todavía quedan cubitos. Ahí está la diferencia.' },
+  { hora: 31, afuera: 30, adentro: 6, titulo: 'Al otro día', texto: 'Ya pasaron 24 horas y todavía quedan cubitos.' },
 ]
 
 // Colores del cielo en cada capítulo (madrugada, mañana, siesta, noche, madrugada)

@@ -92,7 +92,7 @@ export default function Personalizador({ config, setConfig }: Props) {
 
         <div className="hacelo__panel">
           <h2 id="titulo-hacelo">Hacé el tuyo</h2>
-          <p className="hacelo__bajada">El mismo modelo de las fotos, en 3D: elegí cómo lo querés y miralo desde todos lados.</p>
+          <p className="hacelo__bajada">Elegí cómo lo querés y giralo para verlo de todos lados.</p>
 
           <fieldset className="opcion">
             <legend>Color <span className="opcion__valor">{variante.nombre}</span></legend>

@@ -63,9 +63,9 @@ export default function App() {
     const datos = new FormData(e.currentTarget)
     const nombre = String(datos.get('nombre') || '').trim()
     const contacto = String(datos.get('contacto') || '').trim()
-    if (nombre.length < 2) return setError('Contanos tu nombre para saber a quién avisarle.')
+    if (nombre.length < 2) return setError('Falta tu nombre. Escribí por lo menos 2 letras.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto) && !/^\+?[\d\s-]{8,}$/.test(contacto)) {
-      return setError('Dejanos un email o un número de WhatsApp con código de área, por ejemplo 0981 123 456.')
+      return setError('Escribí un email o un WhatsApp, por ejemplo 0981 123 456.')
     }
     setError('')
     setAnotado({ nombre: nombre.split(' ')[0], resumen })
@@ -87,7 +87,7 @@ export default function App() {
           <a href="#hacelo">Hacé el tuyo</a>
           <a href="#fotos">Fotos</a>
           <a href="#ficha">Ficha</a>
-          <a href="#quiero" className="boton boton--chico">Quiero el mío</a>
+          <a href="#quiero" className="boton boton--chico">Anotarme</a>
         </nav>
       </header>
 
@@ -97,11 +97,11 @@ export default function App() {
             <p className="portada__guarani"><span lang="gn">Kuarahy</span>: sol, en guaraní.</p>
             <h1>El termo que le gana al sol.</h1>
             <p className="portada__bajada">
-              Acero de doble pared hecho en Paraguay para la ronda de tereré. El hielo dura 24 horas
-              aunque afuera haga 40°.
+              Termo de acero para el tereré, hecho en Paraguay. El hielo te dura 24 horas aunque
+              afuera haga 40°.
             </p>
             <div className="portada__acciones">
-              <a href="#hacelo" className="boton">Armá el tuyo</a>
+              <a href="#hacelo" className="boton">Elegir color y grabado</a>
               <a href="#fotos" className="enlace">Ver las fotos</a>
             </div>
           </div>
@@ -169,15 +169,15 @@ export default function App() {
               alto={1200}
             />
             <div>
-              <h2 id="titulo-equipo">La guampa y la bombilla, también</h2>
+              <h2 id="titulo-equipo">Guampa y bombilla</h2>
               <p>
                 El equipo completo trae una guampa de palo santo torneada en Luque, con virolas de acero
-                para que no se raje, y una bombilla de acero con filtro que se desarma para lavarla bien.
+                para que no se raje, y una bombilla de acero con filtro.
               </p>
               <ul className="equipo__lista">
-                <li><strong>Guampa de palo santo</strong> con el perfume de la madera, que se cura con el uso.</li>
-                <li><strong>Bombilla desarmable</strong>: el filtro se desenrosca y no junta yerba.</li>
-                <li><strong>Funda de lona</strong> con correa para llevar todo a la cancha o a la facultad.</li>
+                <li><strong>Guampa de palo santo</strong>: se cura con el uso.</li>
+                <li><strong>Bombilla desarmable</strong>: el filtro se desenrosca para lavarlo bien.</li>
+                <li><strong>Funda de lona</strong> con correa, para llevar todo junto.</li>
               </ul>
               <p className="equipo__precio"><strong>+{guaranies(100_000)}</strong> sobre el termo que elijas.</p>
             </div>
@@ -206,10 +206,10 @@ export default function App() {
         <section id="quiero" className="quiero" aria-labelledby="titulo-quiero">
           <div className="contenedor quiero__grilla">
             <div>
-              <h2 id="titulo-quiero">Quiero el mío</h2>
+              <h2 id="titulo-quiero">Anotate para la primera tanda</h2>
               <p>
-                La primera tanda sale en diciembre, antes de las fiestas. Anotate y te avisamos cuando
-                esté para retirar o para enviar.
+                Sale en diciembre, antes de las fiestas. Dejanos tu contacto y te avisamos cuando
+                esté listo para retirar o enviar.
               </p>
               <div className="quiero__diseno">
                 <Render nombre={`estudio-${config.color}`} alt="" className="quiero__miniatura" sizes="96px" ancho={1200} alto={1500} />
@@ -248,9 +248,9 @@ export default function App() {
         <div className="contenedor pie__grilla">
           <p className="pie__marca"><span className="logo__sol" aria-hidden="true" /> Kuarahy</p>
           <p>
-            Producto y marca ficticios, hechos como proyecto de portafolio por{' '}
-            <a href="https://github.com/williamzarza2003">William Zarza</a>. Modelo 3D, fotos y video hechos con
-            Blender y Remotion a partir del mismo modelo.
+            Kuarahy no existe: es una marca inventada para un proyecto de portafolio de{' '}
+            <a href="https://github.com/williamzarza2003">William&nbsp;Zarza</a>. Las fotos y el video salen del mismo
+            modelo 3D, hecho en Blender.
           </p>
         </div>
       </footer>

@@ -1,0 +1,15 @@
+# Cabeceras para Cloudflare Pages (equivalen a las que Vercel pone por defecto).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000
+
+# Vite les pone un hash al nombre: se pueden guardar para siempre
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/modelos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/modelos/kuarahy-1L-pico.usdz
+  Content-Type: model/vnd.usdz+zip

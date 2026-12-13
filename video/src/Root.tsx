@@ -15,7 +15,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
-        defaultProps={{ web: 'kuarahy.vercel.app', nombreGrabado: 'Ña Rosa' }}
+        defaultProps={{ web: 'kuarahy.pages.dev', nombreGrabado: 'Ña Rosa' }}
       />
       <Composition
         id="Spot-9x16"
@@ -24,7 +24,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
-        defaultProps={{ web: 'kuarahy.vercel.app', nombreGrabado: 'Ña Rosa' }}
+        defaultProps={{ web: 'kuarahy.pages.dev', nombreGrabado: 'Ña Rosa' }}
       />
     </>
   )
